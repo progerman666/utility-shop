@@ -108,10 +108,6 @@
     if (!box) {
       return;
     }
-    const total = products.reduce(function (sum, product) {
-      return sum + product.price;
-    }, 0);
-    const saving = Math.max(total - bundle.price, 0);
     const list = products
       .map(function (product) {
         return "<li>" + escapeHtml(product.name) + "</li>";
@@ -120,14 +116,11 @@
 
     box.innerHTML =
       '<div class="bundle-main">' +
-      '<span class="bundle-badge">Выгоднее на ' + formatPrice(saving) + "</span>" +
       "<h2>" + escapeHtml(bundle.name) + "</h2>" +
-      "<p>Все четыре программы одним архивом. Отдельно они стоят " + formatPrice(total) +
-      ", в пакете — " + formatPrice(bundle.price) + ". Один платёж, один архив, все обновления внутри.</p>" +
+      "<p>Все четыре программы одним архивом: один платёж, один архив, инструкции внутри.</p>" +
       '<ul class="bundle-list">' + list + "</ul>" +
       "</div>" +
       '<div class="bundle-side">' +
-      '<span class="old-price">' + formatPrice(total) + "</span>" +
       '<span class="price">' + formatPrice(bundle.price) + "</span>" +
       buyButton(bundle.id) +
       '<span class="bundle-side-note">Оплата через ЮKassa: карта, СБП или ЮMoney. Архив и чек приходят на e-mail.</span>' +
