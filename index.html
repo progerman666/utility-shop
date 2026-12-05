@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utility Shop: готовые утилиты на Python для файлов и данных</title>
+  <meta name="description" content="Готовые утилиты на Python: очистка контактов, объединение CSV, проверка ссылок, пакетное переименование. Без установки зависимостей, с автотестами.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Utility<span>Shop</span></a>
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav-cta" href="#bundle">Пакет всех утилит</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Python-утилиты без установки зависимостей</span>
+        <h1>Уберите рутину с файлами и данными за минуты, а не за часы</h1>
+        <p class="lead">Четыре готовых скрипта: очистка базы контактов, объединение таблиц, проверка ссылок и пакетное переименование файлов. Запускаются одной командой и проверены автотестами.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Выбрать утилиту</a>
+          <a class="btn btn-ghost" href="#bundle">Купить пакет со скидкой</a>
+        </div>
+        <ul class="stats">
+          <li><strong>4</strong><span>готовые утилиты</span></li>
+          <li><strong>39</strong><span>автотестов в комплекте</span></li>
+          <li><strong>0</strong><span>внешних зависимостей</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Каталог утилит</h2>
+          <p>Покупайте по одной или возьмите пакет со скидкой.</p>
+        </header>
+        <div id="catalog-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="bundle" class="section section-glow">
+      <div class="container">
+        <div id="bundle-box" class="bundle"></div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Как это работает</h2>
+        </header>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><strong>Выбираете утилиту</strong><p>Оплачиваете её на странице оплаты.</p></div></li>
+          <li><span class="step-num">2</span><div><strong>Получаете архив ZIP</strong><p>Внутри скрипт, тесты и инструкция README.</p></div></li>
+          <li><span class="step-num">3</span><div><strong>Запускаете одной командой</strong><p>Например: <code>python clean_contacts.py contacts.csv</code></p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-glow-alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Почему это выгодно</h2>
+        </header>
+        <div class="benefits">
+          <article class="benefit">
+            <h3>Экономит часы</h3>
+            <p>Дубли, склейка таблиц, проверка ссылок и переименование файлов занимают минуты вместо ручной работы.</p>
+          </article>
+          <article class="benefit">
+            <h3>Без зависимостей</h3>
+            <p>Только стандартная библиотека Python. Не нужно ставить пакеты и настраивать окружение.</p>
+          </article>
+          <article class="benefit">
+            <h3>С тестами</h3>
+            <p>В каждой утилите есть автотесты. Их запуск: <code>python -m unittest</code> в папке утилиты.</p>
+          </article>
+          <article class="benefit">
+            <h3>Безопасно</h3>
+            <p>Переименование по умолчанию только показывает план. Изменения применяются флагом <code>--apply</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Вопросы и ответы</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Что нужно установить?</summary>
+            <p>Python 3.8 или новее. Внешние библиотеки не нужны.</p>
+          </details>
+          <details>
+            <summary>На каких системах это работает?</summary>
+            <p>Проверено на Windows с Python 3.11. На macOS и Linux не проверялось.</p>
+          </details>
+          <details>
+            <summary>Есть ли тесты?</summary>
+            <p>Да, всего 39 автотестов. В каждой утилите есть свой набор, запуск: <code>python -m unittest</code>.</p>
+          </details>
+          <details>
+            <summary>Что я получу после оплаты?</summary>
+            <p>ZIP-архив с исходным кодом, тестами и README. Утилиты работают на вашем компьютере.</p>
+          </details>
+          <details>
+            <summary>Можно ли доработать утилиту под мои данные?</summary>
+            <p>Утилиты универсальны. Индивидуальные доработки обсуждаются отдельно.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Utility Shop &copy; <span id="year"></span></p>
+      <a id="support" href="#" hidden></a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
