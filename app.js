@@ -327,10 +327,84 @@
     }
   }
 
+  function initRequestForm() {
+    const form = document.getElementById("request-form");
+    if (!form) {
+      return;
+    }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("request-name");
+      const contactInput = document.getElementById("request-contact");
+      const serviceInput = document.getElementById("request-service");
+      const detailsInput = document.getElementById("request-details");
+      const errorBox = document.getElementById("request-error");
+      if (!nameInput || !contactInput || !serviceInput || !errorBox) {
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const contact = contactInput.value.trim();
+      const service = serviceInput.value;
+      const details = detailsInput ? detailsInput.value.trim() : "";
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = !message;
+      }
+
+      showError("");
+      if (name.length < 2) {
+        showError("Напишите, как к вам обращаться.");
+        nameInput.focus();
+        return;
+      }
+      if (contact.length < 4) {
+        showError("Оставьте телефон или ник в Telegram, чтобы я мог ответить.");
+        contactInput.focus();
+        return;
+      }
+
+      const body =
+        "Заявка с сайта Utility Shop\n\n" +
+        "Имя: " + name + "\n" +
+        "Контакт: " + contact + "\n" +
+        "Услуга: " + service + "\n" +
+        "Объём и срок: " + (details || "не указано") + "\n";
+
+      const seller = config.seller || {};
+      const email = typeof seller.email === "string" ? seller.email.trim() : "";
+      const telegram = typeof config.telegram === "string" ? config.telegram.replace(/^@/, "").trim() : "";
+
+      if (email) {
+        window.location.href =
+          "mailto:" + email +
+          "?subject=" + encodeURIComponent("Заявка: " + service) +
+          "&body=" + encodeURIComponent(body);
+        if (typeof window.shopGoal === "function") {
+          window.shopGoal("request_sent");
+        }
+        return;
+      }
+
+      if (telegram) {
+        window.open("https://t.me/" + telegram + "?text=" + encodeURIComponent(body), "_blank", "noopener");
+        if (typeof window.shopGoal === "function") {
+          window.shopGoal("request_sent");
+        }
+        return;
+      }
+
+      showError("Контакт для заявок ещё не настроен. Напишите, пожалуйста, на почту поддержки из подвала сайта.");
+    });
+  }
+
   function init() {
     renderCatalog();
     renderBundle();
     renderSupport();
+    initRequestForm();
     setText("[data-bundle-price]", formatPrice(bundle.price));
     const year = document.getElementById("year");
     if (year) {

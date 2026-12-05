@@ -19,6 +19,7 @@
 const SHOP_CONFIG = {
   apiBase: "",
   metrikaId: "",
+  telegram: "",
   supportEmail: "",
   bundleCheckoutUrl: "",
   checkoutUrls: {
