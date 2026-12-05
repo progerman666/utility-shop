@@ -18,6 +18,7 @@
 //    Для ООО: status "Общество с ограниченной ответственностью", regLine "ОГРН ...".
 const SHOP_CONFIG = {
   apiBase: "",
+  metrikaId: "",
   supportEmail: "",
   bundleCheckoutUrl: "",
   checkoutUrls: {

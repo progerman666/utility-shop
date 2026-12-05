@@ -184,6 +184,9 @@
     }
 
     dialogState.productId = id;
+    if (typeof window.shopGoal === "function") {
+      window.shopGoal("checkout_open");
+    }
     const productLabel = document.getElementById("checkout-product");
     if (productLabel) {
       productLabel.textContent = product.name + " — " + formatPrice(product.price);
@@ -269,6 +272,9 @@
           throw new Error("Платёжная система не вернула ссылку на оплату.");
         }
         localStorage.setItem(EMAIL_KEY, email);
+        if (typeof window.shopGoal === "function") {
+          window.shopGoal("checkout_success");
+        }
         try {
           sessionStorage.setItem(
             ORDER_KEY,
