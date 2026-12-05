@@ -15,7 +15,7 @@ const PRODUCTS = [
       "Результат в папке «Сжатые»",
     ],
     tests: 28,
-    price: 590,
+    price: 99,
   },
   {
     id: "folder-tidy",
@@ -30,7 +30,7 @@ const PRODUCTS = [
       "Ничего не удаляется",
     ],
     tests: 33,
-    price: 490,
+    price: 99,
   },
   {
     id: "duplicate-finder",
@@ -45,7 +45,7 @@ const PRODUCTS = [
       "Сколько места освободится",
     ],
     tests: 13,
-    price: 690,
+    price: 99,
   },
   {
     id: "bulk-rename",
@@ -60,12 +60,12 @@ const PRODUCTS = [
       "План до переименования",
     ],
     tests: 18,
-    price: 390,
+    price: 99,
   },
 ];
 
 const BUNDLE = {
   id: "all-products",
   name: "Пакет: все 4 программы",
-  price: 1490,
+  price: 299,
 };
