@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Спасибо за покупку | Utility Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">US</span><span class="logo-text">Utility<strong>Shop</strong></span></a>
+      <nav class="main-nav">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="offer.html">Оферта</a>
+        <a href="payment.html">Оплата и возврат</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#catalog">В каталог</a>
+    </div>
+  </header>
+
+  <main class="status-wrap">
+    <div class="container" style="display:flex;justify-content:center;">
+      <div class="status-card">
+        <div id="status-visual"><div class="status-spinner" aria-hidden="true"></div></div>
+        <h1 id="status-title">Проверяем оплату…</h1>
+        <p id="status-text">Это займёт несколько секунд. Не закрывайте страницу.</p>
+        <div id="status-actions" hidden>
+          <a id="status-download" class="btn btn-primary" href="#">Скачать архив</a>
+        </div>
+        <p id="status-order" class="status-order"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="legal.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var ORDER_KEY = "utility-shop-order";
+      var api = typeof SHOP_CONFIG === "object" && SHOP_CONFIG && typeof SHOP_CONFIG.apiBase === "string"
+        ? SHOP_CONFIG.apiBase.replace(/\/+$/, "")
+        : "";
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get("order") || "";
+      var stored = null;
+      try {
+        stored = JSON.parse(window.sessionStorage.getItem(ORDER_KEY) || "null");
+      } catch (error) {
+        stored = null;
+      }
+      if (stored && stored.orderId) {
+        orderId = stored.orderId;
+      }
+      var token = stored && stored.accessToken ? stored.accessToken : "";
+
+      var titleNode = document.getElementById("status-title");
+      var textNode = document.getElementById("status-text");
+      var visual = document.getElementById("status-visual");
+      var actions = document.getElementById("status-actions");
+      var download = document.getElementById("status-download");
+      var orderNode = document.getElementById("status-order");
+      var attempts = 0;
+
+      if (orderId) {
+        orderNode.textContent = "Заказ: " + orderId;
+      }
+
+      function supportLine() {
+        var email = SHOP_CONFIG && SHOP_CONFIG.seller && SHOP_CONFIG.seller.email;
+        return email ? ' Если что-то не так, напишите на <a class="status-link" href="mailto:' + email + '">' + email + "</a>." : "";
+      }
+
+      function showPaid(data) {
+        visual.innerHTML = '<span class="status-icon" aria-hidden="true">✓</span>';
+        titleNode.textContent = "Оплата получена";
+        textNode.innerHTML = "Архив отправлен на e-mail, указанный при оплате. Ссылка на скачивание действует 72 часа." + supportLine();
+        if (data.downloadUrl) {
+          download.href = data.downloadUrl;
+          actions.hidden = false;
+        }
+      }
+
+      function showCanceled() {
+        visual.innerHTML = '<span class="status-icon" style="background:rgba(248,113,113,.14);color:#f87171" aria-hidden="true">×</span>';
+        titleNode.textContent = "Платёж не завершён";
+        textNode.innerHTML = "Деньги не списаны. Можно вернуться в каталог и попробовать снова." + supportLine();
+      }
+
+      function showUnknown(message) {
+        visual.innerHTML = '<span class="status-icon" style="background:rgba(251,191,36,.14);color:#fbbf24" aria-hidden="true">!</span>';
+        titleNode.textContent = "Не удалось проверить заказ";
+        textNode.innerHTML = message + supportLine();
+      }
+
+      if (!api) {
+        showUnknown("Магазин не настроен на приём оплаты. Проверьте config.js (поле apiBase).");
+        return;
+      }
+      if (!orderId || !token) {
+        showUnknown("Данные заказа не найдены в этом браузере. Откройте письмо со ссылкой на скачивание или напишите в поддержку.");
+        return;
+      }
+
+      var url = api + "/api/order/" + encodeURIComponent(orderId) + "?token=" + encodeURIComponent(token);
+
+      function poll() {
+        attempts += 1;
+        fetch(url, { headers: { Accept: "application/json" } })
+          .then(function (response) {
+            return response.json().catch(function () {
+              return {};
+            }).then(function (data) {
+              if (!response.ok) {
+                throw new Error(data.error || "Сервер вернул ошибку " + response.status);
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (data.status === "paid") {
+              showPaid(data);
+              return;
+            }
+            if (data.status === "canceled") {
+              showCanceled();
+              return;
+            }
+            if (attempts < 60) {
+              textNode.textContent = "Ожидаем подтверждение от ЮKassa… Проверка " + attempts + " из 60.";
+              window.setTimeout(poll, 3000);
+            } else {
+              showUnknown("Оплата пока не подтверждена. Если деньги списались, подождите пару минут и обновите страницу или напишите в поддержку.");
+            }
+          })
+          .catch(function (error) {
+            if (attempts < 5) {
+              window.setTimeout(poll, 3000);
+            } else {
+              showUnknown("Сервер оплаты недоступен: " + error.message + ".");
+            }
+          });
+      }
+
+      poll();
+    })();
+  </script>
+</body>
+</html>

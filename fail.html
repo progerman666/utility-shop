@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Платёж не завершён | Utility Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">US</span><span class="logo-text">Utility<strong>Shop</strong></span></a>
+      <nav class="main-nav">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="offer.html">Оферта</a>
+        <a href="payment.html">Оплата и возврат</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#catalog">В каталог</a>
+    </div>
+  </header>
+
+  <main class="status-wrap">
+    <div class="container" style="display:flex;justify-content:center;">
+      <div class="status-card">
+        <div><span class="status-icon" style="background:rgba(248,113,113,.14);color:#f87171" aria-hidden="true">×</span></div>
+        <h1>Платёж не завершён</h1>
+        <p>Деньги не списаны. Если банк уже показал списание, оно отменится автоматически — обычно в течение 5 рабочих дней.</p>
+        <p>Можно вернуться в каталог и попробовать снова или выбрать другой способ оплаты.</p>
+        <a class="btn btn-primary" href="index.html#catalog">Вернуться в каталог</a>
+        <p class="status-order" id="support-line"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="legal.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var node = document.getElementById("support-line");
+      var seller = typeof SHOP_CONFIG === "object" && SHOP_CONFIG ? SHOP_CONFIG.seller || {} : {};
+      if (seller.email) {
+        node.innerHTML = 'Вопросы по оплате: <a class="status-link" href="mailto:' + seller.email + '">' + seller.email + "</a>";
+      } else {
+        node.textContent = "Вопросы по оплате — на почту поддержки, указанную в оферте.";
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -3,136 +3,335 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utility Shop: готовые утилиты на Python для файлов и данных</title>
-  <meta name="description" content="Готовые утилиты на Python: очистка контактов, объединение CSV, проверка ссылок, пакетное переименование. Без установки зависимостей, с автотестами.">
+  <title>Utility Shop — программы для фото и файлов. Без установки, в один клик</title>
+  <meta name="description" content="Четыре программы для Windows: сжать фото, разложить файлы по папкам, найти дубли и переименовать по шаблону. Скачали архив, щёлкнули по программе — и работаете. Оплата через ЮKassa, архив на e-mail.">
+  <meta property="og:title" content="Utility Shop — программы для фото и файлов в один клик">
+  <meta property="og:description" content="Сжать фото, разложить «Загрузки», найти дубли, переименовать файлы. Ничего не нужно устанавливать.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top">Utility<span>Shop</span></a>
-      <nav>
+      <a class="logo" href="index.html" aria-label="Utility Shop — на главную">
+        <span class="logo-mark">US</span>
+        <span class="logo-text">Utility<strong>Shop</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
         <a href="#catalog">Каталог</a>
-        <a href="#how">Как это работает</a>
+        <a href="#how">Как получить</a>
+        <a href="#compare">Сравнение</a>
         <a href="#faq">Вопросы</a>
-        <a class="nav-cta" href="#bundle">Пакет всех утилит</a>
       </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#bundle">Пакет · <span data-bundle-price>1 490 ₽</span></a>
     </div>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Python-утилиты без установки зависимостей</span>
-        <h1>Уберите рутину с файлами и данными за минуты, а не за часы</h1>
-        <p class="lead">Четыре готовых скрипта: очистка базы контактов, объединение таблиц, проверка ссылок и пакетное переименование файлов. Запускаются одной командой и проверены автотестами.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#catalog">Выбрать утилиту</a>
-          <a class="btn btn-ghost" href="#bundle">Купить пакет со скидкой</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Windows 10/11 · без установки · запуск двойным щелчком</span>
+          <h1>Фото и файлы — <span class="grad">в один клик</span></h1>
+          <p class="lead">
+            Четыре готовые программы: сжать фото перед отправкой, разложить «Загрузки»
+            по папкам, найти лишние копии и привести имена снимков в порядок.
+            Скачали, распаковали, дважды щёлкнули — работаете.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Выбрать программу</a>
+            <a class="btn btn-ghost" href="#bundle">Купить все 4 дешевле</a>
+          </div>
+          <ul class="trust-row">
+            <li>Ничего не нужно устанавливать</li>
+            <li>Работает без интернета</li>
+            <li>Оплата через ЮKassa</li>
+            <li>Возврат 14 дней</li>
+          </ul>
         </div>
-        <ul class="stats">
-          <li><strong>4</strong><span>готовые утилиты</span></li>
-          <li><strong>39</strong><span>автотестов в комплекте</span></li>
-          <li><strong>0</strong><span>внешних зависимостей</span></li>
-        </ul>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="app-window">
+            <div class="app-titlebar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="app-window-title">Сжать фото</span>
+            </div>
+            <div class="app-body">
+              <p class="app-label">Файл</p>
+              <div class="app-field">IMG_2041.jpg — 8,4 МБ</div>
+              <p class="app-label">Куда сохранить</p>
+              <div class="app-field">Сжатые\IMG_2041.jpg</div>
+              <div class="app-button">Сжать фото</div>
+              <div class="app-progress"><span></span></div>
+              <div class="app-check">✔ Готово · 48 фото · сэкономлено 320 МБ</div>
+            </div>
+          </div>
+          <p class="hero-note">Так выглядит программа после запуска: только окно и кнопки.</p>
+        </div>
       </div>
     </section>
 
-    <section id="catalog" class="section">
+    <section class="section">
+      <div class="container">
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon">01</span>
+            <h3>Запуск двойным щелчком</h3>
+            <p>Скачали архив, распаковали, щёлкнули по программе — окно открылось. Никаких установок, настроек и регистраций.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon">02</span>
+            <h3>Данные остаются у вас</h3>
+            <p>Программы работают на вашем компьютере и не подключаются к интернету. Фото и документы никуда не отправляются.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon">03</span>
+            <h3>Сначала план</h3>
+            <p>Раскладка, переименование и поиск дублей сначала показывают результат. Изменения — только после подтверждения.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon">04</span>
+            <h3>Разовая покупка</h3>
+            <p>Без подписки и лимитов «на 10 файлов». Купили один раз — пользуетесь сколько нужно, в том числе на работе.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section section-muted">
       <div class="container">
         <header class="section-head">
-          <h2>Каталог утилит</h2>
-          <p>Покупайте по одной или возьмите пакет со скидкой.</p>
+          <span class="section-kicker">Каталог</span>
+          <h2>Четыре программы под частые задачи</h2>
+          <p>Одна программа — одна задача. Купите нужную или возьмите пакет со скидкой.</p>
         </header>
         <div id="catalog-grid" class="grid"></div>
       </div>
     </section>
 
-    <section id="bundle" class="section section-glow">
+    <section id="bundle" class="section">
       <div class="container">
         <div id="bundle-box" class="bundle"></div>
       </div>
     </section>
 
-    <section id="how" class="section">
+    <section id="how" class="section section-muted">
       <div class="container">
         <header class="section-head">
-          <h2>Как это работает</h2>
+          <span class="section-kicker">Как получить</span>
+          <h2>От оплаты до первого результата — 5 минут</h2>
         </header>
         <ol class="steps">
-          <li><span class="step-num">1</span><div><strong>Выбираете утилиту</strong><p>Оплачиваете её на странице оплаты.</p></div></li>
-          <li><span class="step-num">2</span><div><strong>Получаете архив ZIP</strong><p>Внутри скрипт, тесты и инструкция README.</p></div></li>
-          <li><span class="step-num">3</span><div><strong>Запускаете одной командой</strong><p>Например: <code>python clean_contacts.py contacts.csv</code></p></div></li>
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h3>Оплачиваете</h3>
+              <p>Кнопка «Купить» открывает защищённую платёжную форму ЮKassa. Укажите e-mail — на него придёт чек и архив.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h3>Получаете письмо с архивом</h3>
+              <p>ZIP с программой и инструкцией. Обычно письмо приходит в течение нескольких минут после оплаты.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h3>Распаковываете и запускаете</h3>
+              <p>Двойной щелчок по программе, выбор фото или папки, кнопка. Ничего устанавливать не нужно.</p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="section section-glow-alt">
+    <section class="section">
       <div class="container">
         <header class="section-head">
-          <h2>Почему это выгодно</h2>
+          <span class="section-kicker">Кому подходит</span>
+          <h2>Когда программа окупается за один раз</h2>
         </header>
-        <div class="benefits">
-          <article class="benefit">
-            <h3>Экономит часы</h3>
-            <p>Дубли, склейка таблиц, проверка ссылок и переименование файлов занимают минуты вместо ручной работы.</p>
+        <div class="use-grid">
+          <article class="use-card">
+            <h3>Отправить фото</h3>
+            <p>Почта не принимает вложение на 30 МБ, а в объявлении есть лимит по весу. Сжатие уменьшает фото в 5–10 раз без видимой потери.</p>
           </article>
-          <article class="benefit">
-            <h3>Без зависимостей</h3>
-            <p>Только стандартная библиотека Python. Не нужно ставить пакеты и настраивать окружение.</p>
+          <article class="use-card">
+            <h3>Загрузки и рабочий стол</h3>
+            <p>Сотни файлов в одной куче: фото, документы, архивы, видео. Одна кнопка — и всё разложено по папкам.</p>
           </article>
-          <article class="benefit">
-            <h3>С тестами</h3>
-            <p>В каждой утилите есть автотесты. Их запуск: <code>python -m unittest</code> в папке утилиты.</p>
+          <article class="use-card">
+            <h3>Место на диске</h3>
+            <p>Копии одних и тех же фото и видео съедают гигабайты. Поиск дублей показывает, что можно убрать в корзину.</p>
           </article>
-          <article class="benefit">
-            <h3>Безопасно</h3>
-            <p>Переименование по умолчанию только показывает план. Изменения применяются флагом <code>--apply</code>.</p>
+          <article class="use-card">
+            <h3>Фото и сканы</h3>
+            <p>IMG_2041, DSC_0007, «скан 3» — имена без смысла. Шаблон с датой и номером приводит их к одному виду.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section">
+    <section id="compare" class="section section-muted">
       <div class="container">
         <header class="section-head">
-          <h2>Вопросы и ответы</h2>
+          <span class="section-kicker">Сравнение</span>
+          <h2>Ручная работа против программы</h2>
+        </header>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr><th>Задача</th><th>Вручную</th><th>С программой</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Сжать 300 фото для отправки</td><td>по одному в редакторе, полдня</td><td>несколько минут</td></tr>
+              <tr><td>Разложить 2 000 файлов из «Загрузок»</td><td>часами, вручную</td><td>план и одна кнопка</td></tr>
+              <tr><td>Найти дубли на диске</td><td>глазами по папкам</td><td>несколько минут</td></tr>
+              <tr><td>Переименовать 1 000 фото</td><td>shift + щелчки по одному</td><td>план и одна кнопка</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Оценки времени — по типовым задачам. Большие файлы могут обрабатываться дольше.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="guarantee">
+          <div>
+            <h2>Если программа не подошла — вернём деньги</h2>
+            <p>14 дней на проверку. Если программа не запускается или работает не так, как описано на сайте, напишите на почту поддержки: исправим или вернём оплату.</p>
+          </div>
+          <a class="btn btn-primary" href="#catalog">Попробовать</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-muted">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-kicker">Вопросы</span>
+          <h2>Коротко о главном</h2>
         </header>
         <div class="faq">
           <details>
-            <summary>Что нужно установить?</summary>
-            <p>Python 3.8 или новее. Внешние библиотеки не нужны.</p>
+            <summary>Нужно ли что-то устанавливать?</summary>
+            <p>Нет. Скачали архив, распаковали и запустили программу — она сразу готова к работе. Права администратора тоже не нужны.</p>
           </details>
           <details>
-            <summary>На каких системах это работает?</summary>
-            <p>Проверено на Windows с Python 3.11. На macOS и Linux не проверялось.</p>
+            <summary>Нужно ли разбираться в компьютере?</summary>
+            <p>Нет. В программе одно окно и несколько кнопок. Всё, что меняет файлы, сначала показывает план — вы подтверждаете его кнопкой.</p>
           </details>
           <details>
-            <summary>Есть ли тесты?</summary>
-            <p>Да, всего 39 автотестов. В каждой утилите есть свой набор, запуск: <code>python -m unittest</code>.</p>
+            <summary>На каких системах работает?</summary>
+            <p>Windows 10 и Windows 11 (64-бит). Всё нужное для работы уже есть в системе, доустанавливать ничего не нужно.</p>
           </details>
           <details>
-            <summary>Что я получу после оплаты?</summary>
-            <p>ZIP-архив с исходным кодом, тестами и README. Утилиты работают на вашем компьютере.</p>
+            <summary>Почему Windows предупреждает при запуске?</summary>
+            <p>Так бывает с новыми программами без платной цифровой подписи. Нажмите «Подробнее» → «Выполнить всё равно» — в архиве есть памятка. В интернет программа не выходит.</p>
           </details>
           <details>
-            <summary>Можно ли доработать утилиту под мои данные?</summary>
-            <p>Утилиты универсальны. Индивидуальные доработки обсуждаются отдельно.</p>
+            <summary>Как я получу файлы после оплаты?</summary>
+            <p>На e-mail, указанный при оплате: придёт письмо со ссылкой на скачивание архива и чек. Если письма нет, проверьте «Спам» и напишите в поддержку.</p>
           </details>
+          <details>
+            <summary>Файлы моих клиентов куда-то отправляются?</summary>
+            <p>Нет. Программы работают локально на вашем компьютере и не делают сетевых запросов. Фото, документы и имена файлов никуда не уходят.</p>
+          </details>
+          <details>
+            <summary>Можно доработать под мою задачу?</summary>
+            <p>Напишите в поддержку и опишите задачу. Индивидуальные доработки обсуждаются отдельно и в стоимость программ не входят.</p>
+          </details>
+          <details>
+            <summary>Что с персональными данными и оплатой?</summary>
+            <p>Платёж обрабатывает ЮKassa: данные карты не попадают ни на сайт, ни к продавцу. Подробности — в <a href="privacy.html">политике конфиденциальности</a> и <a href="offer.html">публичной оферте</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta">
+      <div class="container final-inner">
+        <h2>Освободите вечер от рутины</h2>
+        <p>Одна программа стоит меньше часа ручной работы. Пакет дешевле, чем три отдельные покупки.</p>
+        <div class="hero-actions center">
+          <a class="btn btn-primary" href="#bundle">Купить пакет из 4 программ</a>
+          <a class="btn btn-ghost" href="#catalog">Выбрать одну</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Utility Shop &copy; <span id="year"></span></p>
-      <a id="support" href="#" hidden></a>
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo-mark">US</span><span class="logo-text">Utility<strong>Shop</strong></span></a>
+        <p class="footer-note">Готовые программы для фото и файлов. Разовая покупка, без подписки.</p>
+        <p class="footer-note">Оплата через <strong>ЮKassa</strong>. Принимаем карты «МИР», Visa, Mastercard, СБП и ЮMoney.</p>
+      </div>
+      <div>
+        <h3>Магазин</h3>
+        <ul>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#bundle">Пакет из 4 программ</a></li>
+          <li><a href="#how">Как получить</a></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Документы</h3>
+        <ul>
+          <li><a href="offer.html">Публичная оферта</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="payment.html">Оплата, доставка и возврат</a></li>
+          <li><a id="support" href="#" hidden></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Продавец</h3>
+        <ul class="requisites">
+          <li data-legal="name">—</li>
+          <li data-legal="status">—</li>
+          <li>ИНН: <span data-legal="inn">—</span></li>
+          <li data-legal="regLine">—</li>
+          <li><a data-legal="emailLink" href="#"><span data-legal="email">—</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Utility Shop. Все права защищены.</p>
+      <p>Информация на сайте не является публичной офертой, кроме страницы <a href="offer.html">оферты</a>.</p>
     </div>
   </footer>
 
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title">
+    <form id="checkout-form" method="dialog" novalidate>
+      <h2 id="checkout-title">Оформление покупки</h2>
+      <p id="checkout-product" class="checkout-product"></p>
+      <label class="field">
+        <span>E-mail для чека и архива</span>
+        <input id="checkout-email" name="email" type="email" autocomplete="email" placeholder="you@example.ru" required>
+      </label>
+      <label class="checkbox">
+        <input id="checkout-consent" type="checkbox" required>
+        <span>Согласен с <a href="offer.html" target="_blank" rel="noopener">офертой</a> и <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+      </label>
+      <p id="checkout-error" class="checkout-error" hidden></p>
+      <div class="checkout-actions">
+        <button type="submit" class="btn btn-primary" id="checkout-submit">Перейти к оплате</button>
+        <button type="button" class="btn btn-ghost" id="checkout-cancel">Отмена</button>
+      </div>
+      <p class="checkout-hint">Оплата на защищённой странице ЮKassa. Данные карты не передаются на сайт.</p>
+    </form>
+  </dialog>
+
   <script src="config.js"></script>
   <script src="products.js"></script>
+  <script src="legal.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
